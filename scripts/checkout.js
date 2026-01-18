@@ -1,4 +1,4 @@
-import {cart, deleteOrder,saveUpdatedOrder} from '../data/cart.js';
+import {cart, deleteOrder,saveUpdatedOrder, saveUpdatedQty} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatMoney} from './utils/moneyFormat.js';
 
@@ -28,9 +28,22 @@ cart.forEach((cartItem) => {
                   <span>
                     Quantity: <span class="quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="update-quantity-link link-primary" data-upd-id = ${matchingProduct.id}>
                     Update
                   </span>
+                  <select class="select-upd-qty product-quantity-container-${matchingProduct.id}">
+                    <option selected value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>                  
                   <span class="delete-quantity-link link-primary" data-del-id = '${matchingProduct.id}'>
                     Delete
                   </span>
@@ -132,5 +145,26 @@ totalDelButton.forEach((button) => {
       e.preventDefault();
       window.location.href = '../nullcart/empty-order.html';
     }
+  })
+})
+
+const updButton = document.querySelectorAll('.update-quantity-link');
+
+updButton.forEach((button) => {
+  button.addEventListener('click',() => {
+    const updId = button.dataset.updId;
+    const updatedQtnChanger = document.querySelector(`.product-quantity-container-${updId}`)
+    const removeQty = document.querySelector(`.quantity-label-${updId}`);
+    button.style.display = 'none';
+    updatedQtnChanger.style.display = 'inline-block';
+    removeQty.style.display = 'none';
+    updatedQtnChanger.addEventListener('change',() => {
+      const newQty = Number(updatedQtnChanger.value);
+      removeQty.textContent = newQty;
+      button.style.display = 'inline-block';
+      updatedQtnChanger.style.display = 'none';
+      removeQty.style.display = 'inline-block';
+      saveUpdatedQty(updId,newQty)     
+    })
   })
 })

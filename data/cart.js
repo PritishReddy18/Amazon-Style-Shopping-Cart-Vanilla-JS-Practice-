@@ -42,3 +42,10 @@ export function saveUpdatedOrder(productid){
   cart.splice(0,cart.length,...newCart);
   localStorage.setItem('cart', JSON.stringify(cart));
 }
+
+export function saveUpdatedQty(productid,realQuantity){
+  const newCart = cart.find((c) => c.productId === productid);
+  if(!newCart) return;
+  newCart.quantity = realQuantity;
+  localStorage.setItem('cart', JSON.stringify(cart));
+}

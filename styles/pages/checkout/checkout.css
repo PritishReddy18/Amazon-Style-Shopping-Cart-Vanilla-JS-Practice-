@@ -221,3 +221,7 @@
   text-decoration: underline;
   color: #c7511f;
 }
+
+.select-upd-qty{
+  display: none;
+}
