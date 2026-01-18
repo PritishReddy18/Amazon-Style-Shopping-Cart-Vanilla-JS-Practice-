@@ -1,0 +1,75 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #eaeded;
+  color: #0f1111;
+}
+
+/* Page layout */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* Icon */
+.icon-wrap {
+  margin-bottom: 24px;
+}
+
+.cart-icon {
+  width: 72px;
+  height: 72px;
+  fill: #565959;
+  opacity: 0.9;
+}
+
+/* Text */
+.card h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #565959;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* Button */
+.primary-btn {
+  display: inline-block;
+  background-color: #ffd814;
+  border: 1px solid #fcd200;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #0f1111;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.primary-btn:hover {
+  background-color: #f7ca00;
+}
